@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NYAAY AI — Lawyer Login</title>
+    <meta name="description" content="Secure login portal for lawyers. NYAAY AI legal case intelligence platform." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/theme.js"></script>
+</head>
+
+<body class="login-page">
+    <!-- Top bar: Theme + Language -->
+    <div style="position:fixed;top:16px;right:20px;z-index:200;display:flex;align-items:center;gap:10px;">
+        <div class="lang-selector-wrap" id="langWrapLogin">
+            <button class="lang-toggle-btn" onclick="window.toggleLangDropdown(event)" title="Select Indian Language">
+                <span class="lang-globe">🌐</span>
+                <span class="lang-btn-label">English</span>
+                <em class="lang-chevron">▾</em>
+            </button>
+        </div>
+        <button class="theme-toggle-btn" onclick="window.toggleTheme()" title="Toggle Dark/Light Mode">
+            <span class="theme-icon">☀</span>
+            <span class="theme-label">Light</span>
+        </button>
+    </div>
+    <canvas id="bg-canvas"></canvas>
+    <div class="bg-overlay"></div>
+
+    <div class="login-wrapper">
+        <div class="login-left">
+            <div class="login-brand">
+                <div class="gavel-icon large">⚖</div>
+                <h1 class="brand-name">NYAAY <span class="brand-ai">AI</span></h1>
+                <p class="brand-tag">"JUSTICE, SIMPLIFIED."</p>
+            </div>
+            <div class="login-quote">
+                <blockquote>"The law is reason, free from passion."</blockquote>
+                <cite>— Aristotle</cite>
+            </div>
+            <div class="login-features">
+                <div class="lf-item"><span>✅</span> AI-Powered Case Analysis</div>
+                <div class="lf-item"><span>✅</span> Outcome Probability Scoring</div>
+                <div class="lf-item"><span>✅</span> Legal Strategy Generation</div>
+                <div class="lf-item"><span>✅</span> Opponent Simulation</div>
+                <div class="lf-item"><span>🔒</span> Confidential & Encrypted</div>
+            </div>
+        </div>
+
+        <div class="login-right">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="shield-icon">🛡</div>
+                    <h2>Secure Lawyer Portal</h2>
+                    <p>Authorized legal professionals only</p>
+                </div>
+
+                <div class="login-notice">
+                    <span>🔒</span> Confidential & Secure Processing — Your session is encrypted
+                </div>
+
+                <form class="login-form" id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="barId">Bar Registration ID</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">⚖</span>
+                            <input type="text" id="barId" name="barId" placeholder="e.g. BCI/MH/2019/12345" required
+                                autocomplete="off" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔐</span>
+                            <input type="password" id="password" name="password" placeholder="Enter your password"
+                                required />
+                            <button type="button" class="toggle-pass" onclick="togglePassword()">👁</button>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberMe" /> Remember this device
+                        </label>
+                        <a href="#" class="forgot-link">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn-login-submit" id="loginBtn">
+                        <span class="btn-glow"></span>
+                        <span id="login-btn-text">⚖ Access Legal Dashboard</span>
+                    </button>
+                </form>
+
+                <div class="login-footer-note">
+                    <p>🌐 Aligned with UN SDG 16 — Peace, Justice & Strong Institutions</p>
+                    <p>Access restricted to licensed lawyers registered with Bar Council of India</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/language.js"></script>
+</body>
+
+</html>

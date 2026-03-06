@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NYAAY AI — Justice, Simplified.</title>
+    <meta name="description"
+        content="NYAAY AI — India's most advanced AI-powered legal case intelligence platform for lawyers. Analyze, strategize, and win." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/theme.js"></script>
+</head>
+
+<body class="home-page">
+
+    <!-- Animated Background -->
+    <div class="bg-overlay"></div>
+    <div class="bg-particles" id="particles"></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- NAV -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <div class="gavel-icon">⚖</div>
+            <span class="brand-name">NYAAY <span class="brand-ai">AI</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <!-- Language Selector -->
+            <div class="lang-selector-wrap" id="langWrap">
+                <button class="lang-toggle-btn" onclick="window.toggleLangDropdown(event)"
+                    title="Select Indian Language">
+                    <span class="lang-globe">🌐</span>
+                    <span class="lang-btn-label">English</span>
+                    <em class="lang-chevron">▾</em>
+                </button>
+                <!-- Dropdown injected by language.js -->
+            </div>
+            <!-- Theme Toggle -->
+            <button class="theme-toggle-btn" onclick="window.toggleTheme()" title="Toggle Dark/Light Mode">
+                <span class="theme-icon">☀</span>
+                <span class="theme-label">Light</span>
+            </button>
+            <a href="login.html" class="btn-login">Lawyer Login</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <!-- Animated Bot -->
+            <div class="bot-container" id="bot">
+                <div class="bot-orb">
+                    <div class="bot-core"></div>
+                    <div class="bot-ring ring1"></div>
+                    <div class="bot-ring ring2"></div>
+                    <div class="bot-ring ring3"></div>
+                    <div class="bot-pulse"></div>
+                </div>
+                <div class="bot-speech" id="bot-speech">
+                    <span id="speech-text">Initializing legal intelligence...</span>
+                    <span class="cursor-blink">|</span>
+                </div>
+            </div>
+
+            <h1 class="hero-title animate-in">
+                <span class="title-line1">AI-POWERED</span>
+                <span class="title-line2">LEGAL CASE INTELLIGENCE</span>
+                <span class="title-brand">NYAAY AI</span>
+            </h1>
+            <p class="hero-tagline animate-in delay-1">"JUSTICE, SIMPLIFIED."</p>
+            <p class="hero-desc animate-in delay-2">
+                India's most advanced AI system for lawyers — analyze case narratives, predict outcomes,<br />
+                identify legal strengths and generate courtroom-ready strategies in seconds.
+            </p>
+
+            <div class="hero-badges animate-in delay-3">
+                <div class="badge badge-sdg">
+                    <span class="badge-icon">🌐</span>
+                    <div>
+                        <div class="badge-title">SDG 16 Aligned</div>
+                        <div class="badge-sub">Peace, Justice & Strong Institutions</div>
+                    </div>
+                </div>
+                <div class="badge badge-secure">
+                    <span class="badge-icon">🔒</span>
+                    <div>
+                        <div class="badge-title">Secure & Confidential</div>
+                        <div class="badge-sub">End-to-end encrypted processing</div>
+                    </div>
+                </div>
+                <div class="badge badge-ai">
+                    <span class="badge-icon">⚖</span>
+                    <div>
+                        <div class="badge-title">Legal AI Engine</div>
+                        <div class="badge-sub">IPC · CrPC · CPC · Evidence Act</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-cta animate-in delay-4">
+                <a href="login.html" class="btn-primary" id="start-btn">
+                    <span class="btn-glow"></span>
+                    <span>⚖ Start Case Analysis</span>
+                    <span class="btn-arrow">→</span>
+                </a>
+                <a href="#features" class="btn-secondary">Learn How It Works</a>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-bar animate-in delay-5">
+                <div class="stat"><span class="stat-num" data-target="98">0</span><span>%</span>
+                    <div class="stat-label">Accuracy</div>
+                </div>
+                <div class="stat-div"></div>
+                <div class="stat"><span class="stat-num" data-target="50">0</span><span>K+</span>
+                    <div class="stat-label">Cases Analyzed</div>
+                </div>
+                <div class="stat-div"></div>
+                <div class="stat"><span class="stat-num" data-target="40">0</span><span>+</span>
+                    <div class="stat-label">Legal Acts Covered</div>
+                </div>
+                <div class="stat-div"></div>
+                <div class="stat"><span class="stat-num" data-target="3">0</span><span>s</span>
+                    <div class="stat-label">Avg Analysis Time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features-section" id="features">
+        <div class="section-header">
+            <div class="section-tag">CORE CAPABILITIES</div>
+            <h2 class="section-title">Everything A Lawyer Needs</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card" data-delay="0">
+                <div class="feature-icon">📋</div>
+                <h3>Case Narrative Analyzer</h3>
+                <p>Enter your case description, jurisdiction, charges and evidence. Our AI extracts key legal elements,
+                    identifies missing information and structures the narrative.</p>
+            </div>
+            <div class="feature-card" data-delay="100">
+                <div class="feature-icon">📊</div>
+                <h3>Case Strength Score</h3>
+                <p>Get a real-time 0–100% case strength score with risk level classification (Low/Medium/High) and
+                    probability of favorable outcome with visual gauge.</p>
+            </div>
+            <div class="feature-card" data-delay="200">
+                <div class="feature-icon">⚔</div>
+                <h3>Strengths & Weaknesses</h3>
+                <p>Detailed breakdown of legal strengths, weaknesses, vulnerabilities and procedural risks for your
+                    case.</p>
+            </div>
+            <div class="feature-card" data-delay="300">
+                <div class="feature-icon">🎯</div>
+                <h3>Strategic Recommendations</h3>
+                <p>AI-generated legal strategy, settlement vs. trial recommendation, evidence improvement suggestions
+                    and cross-examination focus areas.</p>
+            </div>
+            <div class="feature-card" data-delay="400">
+                <div class="feature-icon">🔮</div>
+                <h3>Opponent Strategy Simulation</h3>
+                <p>Predict likely opposing arguments and formulate counter strategies before stepping into the
+                    courtroom.</p>
+            </div>
+            <div class="feature-card" data-delay="500">
+                <div class="feature-icon">📝</div>
+                <h3>Legal Draft Assistant</h3>
+                <p>One-click auto-generation of Case Summary, Legal Opinion Notes and Argument Outlines — exportable to
+                    PDF.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section" id="about">
+        <div class="section-header">
+            <div class="section-tag">THE PROCESS</div>
+            <h2 class="section-title">How NYAAY AI Works</h2>
+        </div>
+        <div class="steps-flow">
+            <div class="step">
+                <div class="step-num">01</div>
+                <div class="step-icon">🔐</div>
+                <h3>Secure Login</h3>
+                <p>Lawyers-only access with encrypted session management.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-num">02</div>
+                <div class="step-icon">⚖</div>
+                <h3>Select Case Type</h3>
+                <p>Choose between Civil or Criminal jurisdiction to calibrate analysis.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-num">03</div>
+                <div class="step-icon">📋</div>
+                <h3>Enter Case Details</h3>
+                <p>Describe the case, charges, jurisdiction and evidence summary.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-num">04</div>
+                <div class="step-icon">🤖</div>
+                <h3>AI Analysis</h3>
+                <p>NYAAY AI processes and generates structured legal intelligence.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-num">05</div>
+                <div class="step-icon">📄</div>
+                <h3>Export Report</h3>
+                <p>Download the complete legal analysis as a professional PDF report.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONFIDENTIAL NOTICE -->
+    <section class="confidential-section">
+        <div class="confidential-card">
+            <div class="conf-icon">🛡</div>
+            <div class="conf-text">
+                <h3>Confidential & Secure Processing</h3>
+                <p>All case information is encrypted using AES-256 standard. No data is stored permanently. Your
+                    client's privacy is our highest priority. Compliant with the Bar Council of India's ethical
+                    guidelines on technology use.</p>
+            </div>
+            <div class="conf-badges">
+                <span class="conf-badge">🔒 AES-256</span>
+                <span class="conf-badge">🚫 No Storage</span>
+                <span class="conf-badge">✅ BCI Compliant</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-brand">
+            <div class="gavel-icon">⚖</div>
+            <span class="brand-name">NYAAY <span class="brand-ai">AI</span></span>
+        </div>
+        <p class="footer-tagline">"JUSTICE, SIMPLIFIED."</p>
+        <p class="footer-copy">© 2025 NYAAY AI. All rights reserved. | Aligned with UN SDG 16 — Peace, Justice & Strong
+            Institutions</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/courtmate.js"></script>
+</body>
+
+</html>

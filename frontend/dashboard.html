@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NYAAY AI — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Crimson+Text:ital,wght@0,400;1,400&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/theme.js"></script>
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="gavel-icon">⚖</div>
+            <span>NYAAY <span class="brand-ai">AI</span></span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="analyzer" onclick="showSection('analyzer',this)">
+                <span class="nav-icon">📋</span><span>Case Analyzer</span>
+            </a>
+            <a href="#" class="nav-item" data-section="dashboard" onclick="showSection('dashboard',this)">
+                <span class="nav-icon">📊</span><span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-section="drafts" onclick="showSection('drafts',this)">
+                <span class="nav-icon">📝</span><span>Draft Assistant</span>
+            </a>
+            <a href="#" class="nav-item" data-section="history" onclick="showSection('history',this)">
+                <span class="nav-icon">🗂</span><span>Case History</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="lawyer-info">
+                <div class="lawyer-avatar">👨‍⚖️</div>
+                <div>
+                    <div class="lawyer-name" id="lawyerName">Adv. User</div>
+                    <div class="lawyer-bar">BCI Registered</div>
+                </div>
+            </div>
+            <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+            <div class="conf-notice">🔒 Confidential & Secure</div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+
+        <!-- Top Bar -->
+        <div class="topbar">
+            <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+            <div class="topbar-title" id="topbarTitle">Case Analyzer</div>
+            <div class="topbar-right">
+                <span class="current-time" id="currentTime"></span>
+                <!-- Language Selector -->
+                <div class="lang-selector-wrap" id="dashLangWrap">
+                    <button class="lang-toggle-btn" onclick="window.toggleLangDropdown(event)"
+                        title="Select Indian Language">
+                        <span class="lang-globe">🌐</span>
+                        <span class="lang-btn-label">English</span>
+                        <em class="lang-chevron">▾</em>
+                    </button>
+                    <!-- Dropdown injected by language.js -->
+                </div>
+                <!-- Theme Toggle -->
+                <button class="theme-toggle-btn" onclick="window.toggleTheme()" title="Toggle Theme">
+                    <span class="theme-icon">☀</span>
+                    <span class="theme-label">Light</span>
+                </button>
+                <span class="secure-badge">🔒 Secure Session</span>
+            </div>
+        </div>
+
+        <!-- ====== SECTION: CASE ANALYZER ====== -->
+        <section class="content-section active" id="sec-analyzer">
+            <div class="section-head">
+                <h2>⚖ Case Narrative Analyzer</h2>
+                <p class="section-sub">Enter complete case details below. Minimum 50 characters required for AI
+                    analysis.</p>
+            </div>
+
+            <div class="analyzer-layout">
+                <!-- Input Panel -->
+                <div class="input-panel">
+                    <!-- Case Type Selector -->
+                    <div class="card">
+                        <div class="card-header">📁 Case Type</div>
+                        <div class="case-type-selector">
+                            <button class="case-type-btn active" id="civil-btn" onclick="setCaseType('civil')">
+                                <span class="ct-icon">🏛</span>
+                                <span class="ct-label">Civil Case</span>
+                                <span class="ct-desc">Disputes, Property, Family, Contract</span>
+                            </button>
+                            <button class="case-type-btn" id="criminal-btn" onclick="setCaseType('criminal')">
+                                <span class="ct-icon">⚖</span>
+                                <span class="ct-label">Criminal Case</span>
+                                <span class="ct-desc">IPC, CrPC, Cognizable Offences</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Case Form -->
+                    <div class="card">
+                        <div class="card-header">📋 Case Details</div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Case Description <span class="req">*</span></label>
+                                <textarea id="caseDescription"
+                                    placeholder="Describe the facts of the case in detail. Include the sequence of events, parties involved, and the core dispute..."
+                                    rows="5" oninput="updateCharCount(this,'desc-count',50)"></textarea>
+                                <div class="char-meta"><span class="char-count" id="desc-count">0</span>/50 min
+                                    characters</div>
+                            </div>
+                            <div class="form-group">
+                                <label>Jurisdiction <span class="req">*</span></label>
+                                <select id="jurisdiction">
+                                    <option value="">Select Jurisdiction</option>
+                                    <option value="Supreme Court of India">Supreme Court of India</option>
+                                    <option value="High Court">High Court</option>
+                                    <option value="District Court">District Court</option>
+                                    <option value="Sessions Court">Sessions Court</option>
+                                    <option value="Magistrate Court">Magistrate Court</option>
+                                    <option value="Family Court">Family Court</option>
+                                    <option value="Consumer Forum">Consumer Forum</option>
+                                    <option value="Labour Court">Labour Court</option>
+                                    <option value="Lok Adalat">Lok Adalat</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Charges / Sections Alleged <span class="req">*</span></label>
+                                <input type="text" id="charges"
+                                    placeholder="e.g. IPC 302, IPC 376, IPC 420, CrPC 164..." />
+                            </div>
+                            <div class="form-group">
+                                <label>Evidence Summary</label>
+                                <textarea id="evidenceSummary"
+                                    placeholder="List available evidence: CCTV footage, witness statements, documentary proof, forensic reports, medical records..."
+                                    rows="4"></textarea>
+                            </div>
+                        </div>
+                        <div class="analyze-actions">
+                            <button class="btn-analyze" id="analyzeBtn" onclick="runAnalysis()">
+                                <span class="btn-glow"></span>
+                                <span id="analyze-btn-text">🤖 Analyze Case with NYAAY AI</span>
+                            </button>
+                            <button class="btn-clear" onclick="clearForm()">🗑 Clear</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Panel -->
+                <div class="results-panel" id="resultsPanel">
+                    <div class="results-placeholder" id="resultsPlaceholder">
+                        <div class="placeholder-bot">
+                            <div class="bot-orb small">
+                                <div class="bot-core"></div>
+                                <div class="bot-ring ring1"></div>
+                                <div class="bot-ring ring2"></div>
+                            </div>
+                        </div>
+                        <p>NYAAY AI is ready to analyze your case.</p>
+                        <p class="placeholder-sub">Fill in case details and click "Analyze" to begin.</p>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div class="analyzing-state" id="analyzingState" style="display:none;">
+                        <div class="bot-orb medium">
+                            <div class="bot-core"></div>
+                            <div class="bot-ring ring1"></div>
+                            <div class="bot-ring ring2"></div>
+                            <div class="bot-ring ring3"></div>
+                        </div>
+                        <h3>Analyzing Case...</h3>
+                        <div class="progress-steps" id="progressSteps">
+                            <div class="prog-step" id="step1">📋 Reading case narrative...</div>
+                            <div class="prog-step" id="step2">⚖ Identifying applicable laws...</div>
+                            <div class="prog-step" id="step3">🔍 Extracting legal elements...</div>
+                            <div class="prog-step" id="step4">📊 Computing strength score...</div>
+                            <div class="prog-step" id="step5">🎯 Generating strategy...</div>
+                        </div>
+                    </div>
+
+                    <!-- Results -->
+                    <div id="analysisResults" style="display:none;">
+                        <!-- Strength Score Card -->
+                        <div class="result-card strength-card">
+                            <div class="result-card-header">📊 Case Strength Score</div>
+                            <div class="strength-display">
+                                <div class="gauge-container">
+                                    <canvas id="gaugeCanvas" width="220" height="130"></canvas>
+                                    <div class="gauge-value" id="gaugeValue">0%</div>
+                                </div>
+                                <div class="strength-meta">
+                                    <div class="risk-badge" id="riskBadge">—</div>
+                                    <div class="outcome-prob">
+                                        <div class="outcome-label">Favorable Outcome Probability</div>
+                                        <div class="outcome-bar-wrap">
+                                            <div class="outcome-bar" id="outcomeBar"></div>
+                                        </div>
+                                        <div class="outcome-pct" id="outcomePct">—</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Legal Elements -->
+                        <div class="result-card">
+                            <div class="result-card-header">🔍 Key Legal Elements</div>
+                            <div id="legalElements" class="elements-list"></div>
+                        </div>
+
+                        <!-- Strengths & Weaknesses -->
+                        <div class="result-card sw-card">
+                            <div class="result-card-header">⚔ Strengths & Weaknesses</div>
+                            <div class="sw-grid">
+                                <div class="sw-col strengths">
+                                    <h4>✅ Key Strengths</h4>
+                                    <ul id="strengthsList"></ul>
+                                </div>
+                                <div class="sw-col weaknesses">
+                                    <h4>⚠ Legal Weaknesses</h4>
+                                    <ul id="weaknessesList"></ul>
+                                </div>
+                            </div>
+                            <div class="sw-grid" style="margin-top:12px;">
+                                <div class="sw-col vulnerabilities">
+                                    <h4>🎯 Vulnerabilities</h4>
+                                    <ul id="vulnerabilitiesList"></ul>
+                                </div>
+                                <div class="sw-col risks">
+                                    <h4>⚙ Procedural Risks</h4>
+                                    <ul id="risksList"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Applicable Sections -->
+                        <div class="result-card">
+                            <div class="result-card-header">📚 Applicable Legal Sections</div>
+                            <div id="applicableSections" class="sections-list"></div>
+                        </div>
+
+                        <!-- Strategic Recommendations -->
+                        <div class="result-card strategy-card">
+                            <div class="result-card-header">🎯 Strategic Recommendations</div>
+                            <div id="strategicRecs" class="strategy-content"></div>
+                        </div>
+
+                        <!-- Opponent Simulation -->
+                        <div class="result-card opponent-card">
+                            <div class="result-card-header">🔮 Opponent Strategy Simulation</div>
+                            <div id="opponentSim" class="opponent-content"></div>
+                        </div>
+
+                        <!-- Missing Info -->
+                        <div class="result-card missing-card">
+                            <div class="result-card-header">⚠ Missing Information / Gaps</div>
+                            <div id="missingInfo" class="missing-content"></div>
+                        </div>
+
+                        <!-- Export Buttons -->
+                        <div class="export-bar">
+                            <button class="btn-export" onclick="exportPDF()">📄 Export Full Report PDF</button>
+                            <button class="btn-draft" onclick="showSection('drafts',null)">📝 Open Draft
+                                Assistant</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== SECTION: DASHBOARD ====== -->
+        <section class="content-section" id="sec-dashboard">
+            <div class="section-head">
+                <h2>📊 Analysis Dashboard</h2>
+                <p class="section-sub">Visual overview of your case analysis metrics and performance.</p>
+            </div>
+            <div class="dashboard-grid">
+                <div class="dash-card">
+                    <div class="dash-card-label">Case Strength Score</div>
+                    <canvas id="gaugeCanvas2" width="200" height="120"></canvas>
+                    <div class="dash-score" id="dashScore">—</div>
+                </div>
+                <div class="dash-card">
+                    <div class="dash-card-label">Risk Radar</div>
+                    <canvas id="radarCanvas" width="220" height="220"></canvas>
+                </div>
+                <div class="dash-card">
+                    <div class="dash-card-label">Case Summary</div>
+                    <div class="dash-summary" id="dashSummary">No case analyzed yet. Run an analysis first.</div>
+                </div>
+                <div class="dash-card full-width">
+                    <div class="dash-card-label">Case History</div>
+                    <div class="case-history" id="caseHistoryList">
+                        <div class="history-empty">No previous cases in this session.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== SECTION: DRAFT ASSISTANT ====== -->
+        <section class="content-section" id="sec-drafts">
+            <div class="section-head">
+                <h2>📝 Legal Draft Assistant</h2>
+                <p class="section-sub">Auto-generate professional legal documents based on your analyzed case.</p>
+            </div>
+            <div class="drafts-layout">
+                <div class="draft-buttons">
+                    <button class="draft-btn" onclick="generateDraft('summary')">
+                        <span class="draft-icon">📋</span>
+                        <span class="draft-label">Case Summary</span>
+                        <span class="draft-desc">Concise factual summary of the case</span>
+                    </button>
+                    <button class="draft-btn" onclick="generateDraft('opinion')">
+                        <span class="draft-icon">⚖</span>
+                        <span class="draft-label">Legal Opinion Note</span>
+                        <span class="draft-desc">Professional legal opinion on merits</span>
+                    </button>
+                    <button class="draft-btn" onclick="generateDraft('argument')">
+                        <span class="draft-icon">🎯</span>
+                        <span class="draft-label">Argument Outline</span>
+                        <span class="draft-desc">Structured argument points for court</span>
+                    </button>
+                </div>
+                <div class="draft-output-panel">
+                    <div class="draft-placeholder" id="draftPlaceholder">
+                        <div class="draft-ph-icon">📄</div>
+                        <p>Select a document type to generate</p>
+                    </div>
+                    <div id="draftContent" style="display:none;">
+                        <div class="draft-doc-header">
+                            <span id="draftDocTitle"></span>
+                            <div class="draft-doc-actions">
+                                <button class="btn-copy" onclick="copyDraft()">📋 Copy</button>
+                                <button class="btn-export-draft" onclick="exportDraftPDF()">📄 Export PDF</button>
+                            </div>
+                        </div>
+                        <div class="draft-doc-body" id="draftDocBody"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== SECTION: CASE HISTORY ====== -->
+        <section class="content-section" id="sec-history">
+            <div class="section-head">
+                <h2>🗂 Case History</h2>
+                <p class="section-sub">All cases analyzed in this session.</p>
+            </div>
+            <div id="historySection" class="history-grid">
+                <div class="history-empty-full">No cases analyzed yet. Start with the Case Analyzer.</div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/analyzer.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/drafts.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/courtmate.js"></script>
+    <script src="js/ecourts.js"></script>
+</body>
+
+</html>
